@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Series 65 Study Guide</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo" onclick="navigate('home')">
+          <span class="logo-badge">65</span>
+          <div>
+            <div class="logo-title">Series 65 Study Guide</div>
+            <div class="logo-sub">Kaplan 12th Edition</div>
+          </div>
+        </div>
+        <nav class="top-nav">
+          <button onclick="navigate('home')" class="nav-btn" id="nav-home">Dashboard</button>
+          <button onclick="navigate('glossary')" class="nav-btn" id="nav-glossary">Glossary</button>
+          <button onclick="navigate('quiz-all')" class="nav-btn" id="nav-quiz-all">Full Exam Practice</button>
+          <button onclick="toggleTheme()" class="nav-btn" id="theme-toggle">Dark Mode</button>
+        </nav>
+        <button class="hamburger" onclick="toggleMobileMenu()" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <button onclick="navigate('home');closeMobileMenu()" class="nav-btn">Dashboard</button>
+      <button onclick="navigate('glossary');closeMobileMenu()" class="nav-btn">Glossary</button>
+      <button onclick="navigate('quiz-all');closeMobileMenu()" class="nav-btn">Full Exam Practice</button>
+      <button onclick="toggleTheme()" class="nav-btn" id="theme-toggle-mobile">Dark Mode</button>
+    </div>
+
+    <!-- HOME -->
+    <div id="page-home" class="page">
+      <div class="container">
+        <div class="stats-bar">
+          <div class="stat-card"><div class="stat-num" id="stat-units-done">0</div><div class="stat-label">Units Started</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-cards-seen">0</div><div class="stat-label">Flashcards Reviewed</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-quiz-score">—</div><div class="stat-label">Best Quiz Score</div></div>
+          <div class="stat-card"><div class="stat-num">130</div><div class="stat-label">Exam Questions</div></div>
+        </div>
+
+        <div class="exam-banner">
+          <div class="exam-banner-content">
+            <h2>Series 65 Exam Overview</h2>
+            <p>130 questions &bull; Pass: <strong>92/130 (71%)</strong> &bull; Time: <strong>180 minutes</strong></p>
+          </div>
+          <div class="exam-weights">
+            <div class="weight-item"><span class="weight-pct">25%</span><span>Investment Vehicles</span></div>
+            <div class="weight-item"><span class="weight-pct">15%</span><span>Economic Factors</span></div>
+            <div class="weight-item"><span class="weight-pct">30%</span><span>Laws &amp; Regs</span></div>
+            <div class="weight-item"><span class="weight-pct">30%</span><span>Client Strategies</span></div>
+          </div>
+        </div>
+
+        <!-- Section I -->
+        <div class="section-header">
+          <div class="section-badge s2">Section I</div>
+          <div><div class="section-title">Investment Vehicle Characteristics</div><div class="section-weight">~25% of Exam</div></div>
+        </div>
+        <div class="units-grid" id="grid-s1">
+          <div class="unit-card" onclick="navigate('unit',1)"><div class="unit-header s2"><div class="unit-num">Unit 1</div><div class="unit-progress-badge" id="prog-1">Not Started</div></div><div class="unit-body"><div class="unit-title">Types &amp; Characteristics of Equity Securities</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',2)"><div class="unit-header s2"><div class="unit-num">Unit 2</div><div class="unit-progress-badge" id="prog-2">Not Started</div></div><div class="unit-body"><div class="unit-title">Types &amp; Characteristics of Fixed Income Securities</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',3)"><div class="unit-header s2"><div class="unit-num">Unit 3</div><div class="unit-progress-badge" id="prog-3">Not Started</div></div><div class="unit-body"><div class="unit-title">Pooled Investments</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',4)"><div class="unit-header s2"><div class="unit-num">Unit 4</div><div class="unit-progress-badge" id="prog-4">Not Started</div></div><div class="unit-body"><div class="unit-title">Types &amp; Characteristics of Derivative Securities</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',5)"><div class="unit-header s2"><div class="unit-num">Unit 5</div><div class="unit-progress-badge" id="prog-5">Not Started</div></div><div class="unit-body"><div class="unit-title">Alternative Investments and Other Assets</div></div></div>
+        </div>
+
+        <!-- Section II -->
+        <div class="section-header">
+          <div class="section-badge s1">Section II</div>
+          <div><div class="section-title">Economic Factors &amp; Business Information</div><div class="section-weight">~15% of Exam</div></div>
+        </div>
+        <div class="units-grid">
+          <div class="unit-card" onclick="navigate('unit',6)"><div class="unit-header s1"><div class="unit-num">Unit 6</div><div class="unit-progress-badge" id="prog-6">Not Started</div></div><div class="unit-body"><div class="unit-title">Basic Economic Concepts</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',7)"><div class="unit-header s1"><div class="unit-num">Unit 7</div><div class="unit-progress-badge" id="prog-7">Not Started</div></div><div class="unit-body"><div class="unit-title">Financial Reporting</div></div></div>
+        </div>
+
+        <!-- Section III -->
+        <div class="section-header">
+          <div class="section-badge s4">Section III</div>
+          <div><div class="section-title">Laws, Regulations &amp; Guidelines</div><div class="section-weight">~30% of Exam</div></div>
+        </div>
+        <div class="units-grid">
+          <div class="unit-card" onclick="navigate('unit',8)"><div class="unit-header s4"><div class="unit-num">Unit 8</div><div class="unit-progress-badge" id="prog-8">Not Started</div></div><div class="unit-body"><div class="unit-title">Regulation of Securities and Their Issuers</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',9)"><div class="unit-header s4"><div class="unit-num">Unit 9</div><div class="unit-progress-badge" id="prog-9">Not Started</div></div><div class="unit-body"><div class="unit-title">Regulation of Investment Advisers</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',10)"><div class="unit-header s4"><div class="unit-num">Unit 10</div><div class="unit-progress-badge" id="prog-10">Not Started</div></div><div class="unit-body"><div class="unit-title">Regulation of Investment Adviser Representatives</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',11)"><div class="unit-header s4"><div class="unit-num">Unit 11</div><div class="unit-progress-badge" id="prog-11">Not Started</div></div><div class="unit-body"><div class="unit-title">Regulation of Broker-Dealers and Their Agents</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',12)"><div class="unit-header s4"><div class="unit-num">Unit 12</div><div class="unit-progress-badge" id="prog-12">Not Started</div></div><div class="unit-body"><div class="unit-title">Remedies and Administrative Provisions</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',13)"><div class="unit-header s4"><div class="unit-num">Unit 13</div><div class="unit-progress-badge" id="prog-13">Not Started</div></div><div class="unit-body"><div class="unit-title">Communications with Customers and Prospects</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',14)"><div class="unit-header s4"><div class="unit-num">Unit 14</div><div class="unit-progress-badge" id="prog-14">Not Started</div></div><div class="unit-body"><div class="unit-title">Ethical Practices and Obligations</div></div></div>
+        </div>
+
+        <!-- Section IV -->
+        <div class="section-header">
+          <div class="section-badge s3">Section IV</div>
+          <div><div class="section-title">Client Investment Recommendations &amp; Strategies</div><div class="section-weight">~30% of Exam</div></div>
+        </div>
+        <div class="units-grid">
+          <div class="unit-card" onclick="navigate('unit',15)"><div class="unit-header s3"><div class="unit-num">Unit 15</div><div class="unit-progress-badge" id="prog-15">Not Started</div></div><div class="unit-body"><div class="unit-title">Tax Considerations</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',16)"><div class="unit-header s3"><div class="unit-num">Unit 16</div><div class="unit-progress-badge" id="prog-16">Not Started</div></div><div class="unit-body"><div class="unit-title">Types of Clients</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',17)"><div class="unit-header s3"><div class="unit-num">Unit 17</div><div class="unit-progress-badge" id="prog-17">Not Started</div></div><div class="unit-body"><div class="unit-title">Client Profile</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',18)"><div class="unit-header s3"><div class="unit-num">Unit 18</div><div class="unit-progress-badge" id="prog-18">Not Started</div></div><div class="unit-body"><div class="unit-title">Retirement Plans Including ERISA &amp; Educational Funding</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',19)"><div class="unit-header s3"><div class="unit-num">Unit 19</div><div class="unit-progress-badge" id="prog-19">Not Started</div></div><div class="unit-body"><div class="unit-title">Types of Investment Risks</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',20)"><div class="unit-header s3"><div class="unit-num">Unit 20</div><div class="unit-progress-badge" id="prog-20">Not Started</div></div><div class="unit-body"><div class="unit-title">Analytical Methods</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',21)"><div class="unit-header s3"><div class="unit-num">Unit 21</div><div class="unit-progress-badge" id="prog-21">Not Started</div></div><div class="unit-body"><div class="unit-title">Portfolio Management Styles, Strategies &amp; Techniques</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',22)"><div class="unit-header s3"><div class="unit-num">Unit 22</div><div class="unit-progress-badge" id="prog-22">Not Started</div></div><div class="unit-body"><div class="unit-title">Performance Measures</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',23)"><div class="unit-header s3"><div class="unit-num">Unit 23</div><div class="unit-progress-badge" id="prog-23">Not Started</div></div><div class="unit-body"><div class="unit-title">Trading Securities</div></div></div>
+          <div class="unit-card" onclick="navigate('unit',24)"><div class="unit-header s3"><div class="unit-num">Unit 24</div><div class="unit-progress-badge" id="prog-24">Not Started</div></div><div class="unit-body"><div class="unit-title">Insurance-Based Products</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIT PAGE -->
+    <div id="page-unit" class="page hidden">
+      <div class="container">
+        <div class="breadcrumb">
+          <span onclick="navigate('home')" class="breadcrumb-link">Dashboard</span>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span id="unit-breadcrumb"></span>
+        </div>
+        <div class="unit-page-header">
+          <div>
+            <div class="unit-page-num" id="unit-page-num"></div>
+            <h1 class="unit-page-title" id="unit-page-title"></h1>
+            <p class="unit-page-desc" id="unit-page-desc"></p>
+          </div>
+          <div class="unit-page-actions">
+            <button class="btn btn-primary" onclick="showTab('study')">Study</button>
+            <button class="btn btn-secondary" onclick="showTab('flashcards')">Flashcards</button>
+            <button class="btn btn-secondary" onclick="showTab('quiz')">Quiz</button>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tab-study" onclick="showTab('study')">Study Notes</button>
+          <button class="tab-btn" id="tab-flashcards" onclick="showTab('flashcards')">Flashcards</button>
+          <button class="tab-btn" id="tab-quiz" onclick="showTab('quiz')">Practice Quiz</button>
+        </div>
+
+        <div id="tab-content-study"><div id="study-content"></div></div>
+
+        <div id="tab-content-flashcards" class="hidden">
+          <div class="flashcard-container">
+            <div class="flashcard-progress">Card <span id="fc-current">1</span> of <span id="fc-total">1</span></div>
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+              <div class="flashcard-inner" id="flashcard-inner">
+                <div class="flashcard-front">
+                  <div class="fc-label">TERM</div>
+                  <div class="fc-text" id="fc-front"></div>
+                  <div class="fc-hint">Click to reveal definition</div>
+                </div>
+                <div class="flashcard-back">
+                  <div class="fc-label">DEFINITION</div>
+                  <div class="fc-text" id="fc-back"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flashcard-controls">
+              <button class="btn btn-secondary" onclick="prevCard()">&#8592; Prev</button>
+              <button class="btn btn-secondary" onclick="flipCard()">Flip</button>
+              <button class="btn btn-primary" onclick="nextCard()">Next &#8594;</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-content-quiz" class="hidden">
+          <div id="quiz-container">
+            <div class="quiz-header">
+              <div>Question <span id="q-current">1</span> of <span id="q-total">10</span></div>
+              <div id="quiz-score-display"></div>
+            </div>
+            <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+            <div class="question-card">
+              <div class="question-text" id="question-text"></div>
+              <div class="options-list" id="options-list"></div>
+              <div class="question-explanation hidden" id="question-explanation"></div>
+            </div>
+            <div class="quiz-nav">
+              <button class="btn btn-secondary hidden" id="btn-prev-q" onclick="prevQuestion()">Previous</button>
+              <button class="btn btn-primary" id="btn-next-q" onclick="nextQuestion()">Next Question</button>
+            </div>
+          </div>
+          <div id="quiz-results" class="hidden">
+            <div class="results-card">
+              <div class="results-score" id="results-score"></div>
+              <div class="results-label" id="results-label"></div>
+              <div class="results-detail" id="results-detail"></div>
+              <button class="btn btn-primary" onclick="retakeQuiz()">Retake Quiz</button>
+              <button class="btn btn-secondary" onclick="navigate('home')">Dashboard</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="unit-nav-footer">
+          <button class="btn btn-secondary" id="btn-prev-unit" onclick="prevUnit()">&#8592; Previous Unit</button>
+          <button class="btn btn-primary" id="btn-next-unit" onclick="nextUnit()">Next Unit &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOSSARY -->
+    <div id="page-glossary" class="page hidden">
+      <div class="container">
+        <h1 class="page-title">Glossary</h1>
+        <div class="glossary-search"><input type="text" id="glossary-input" placeholder="Search terms..." oninput="filterGlossary()" /></div>
+        <div class="glossary-filters" id="glossary-filters"></div>
+        <div id="glossary-list"></div>
+      </div>
+    </div>
+
+    <!-- FULL EXAM -->
+    <div id="page-quiz-all" class="page hidden">
+      <div class="container">
+        <h1 class="page-title">Full Exam Practice</h1>
+        <div id="full-quiz-container">
+          <div class="quiz-header">
+            <div>Question <span id="fq-current">1</span> of <span id="fq-total">60</span></div>
+            <div id="fq-score-display"></div>
+          </div>
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="fq-progress-fill"></div></div>
+          <div class="question-card">
+            <div class="question-text" id="fq-question-text"></div>
+            <div class="options-list" id="fq-options-list"></div>
+            <div class="question-explanation hidden" id="fq-question-explanation"></div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn-secondary hidden" id="fq-btn-prev" onclick="fqPrevQuestion()">Previous</button>
+            <button class="btn btn-primary" id="fq-btn-next" onclick="fqNextQuestion()">Next Question</button>
+          </div>
+        </div>
+        <div id="full-quiz-results" class="hidden">
+          <div class="results-card">
+            <div class="results-score" id="fq-results-score"></div>
+            <div class="results-label" id="fq-results-label"></div>
+            <div class="results-detail" id="fq-results-detail"></div>
+            <button class="btn btn-primary" onclick="startFullQuiz()">Retake</button>
+            <button class="btn btn-secondary" onclick="navigate('home')">Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/content2.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
